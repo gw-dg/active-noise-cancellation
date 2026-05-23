@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="Segoe UI, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">ANC System Architecture — Section 4.1 Development Details</text>
+  <line x1="60" y1="46" x2="840" y2="46" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- ═══════ GUI Box ═══════ -->
+  <rect x="300" y="60" width="300" height="46" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+  <text x="450" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">Graphical User Interface (gui.m)</text>
+
+  <!-- Arrow: GUI → 6 modes -->
+  <line x1="450" y1="106" x2="450" y2="126" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ═══════ 6 Mode Boxes ═══════ -->
+  <!-- Row label -->
+  <text x="50" y="148" font-size="10" fill="#64748b" font-weight="600">MODES</text>
+
+  <!-- Mode 1: Record -->
+  <rect x="30" y="130" width="120" height="40" rx="5" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/>
+  <text x="90" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">Record Audio</text>
+  <text x="90" y="161" text-anchor="middle" font-size="9" fill="#e0f2fe">rec_mode</text>
+
+  <!-- Mode 2: Simulate -->
+  <rect x="162" y="130" width="120" height="40" rx="5" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/>
+  <text x="222" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">Simulate Filters</text>
+  <text x="222" y="161" text-anchor="middle" font-size="9" fill="#e0f2fe">sim_mode</text>
+
+  <!-- Mode 3: OptPara -->
+  <rect x="294" y="130" width="120" height="40" rx="5" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/>
+  <text x="354" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">Optimize Params</text>
+  <text x="354" y="161" text-anchor="middle" font-size="9" fill="#e0f2fe">optpara_mode</text>
+
+  <!-- Mode 4: NS -->
+  <rect x="426" y="130" width="120" height="40" rx="5" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/>
+  <text x="486" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">Noise Reduction</text>
+  <text x="486" y="161" text-anchor="middle" font-size="9" fill="#e0f2fe">ns_mode</text>
+
+  <!-- Mode 5: ML -->
+  <rect x="558" y="130" width="120" height="40" rx="5" fill="#7c3aed" stroke="#5b21b6" stroke-width="1"/>
+  <text x="618" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">ML BayesOpt</text>
+  <text x="618" y="161" text-anchor="middle" font-size="9" fill="#ede9fe">ml_mode</text>
+
+  <!-- Mode 6: DL -->
+  <rect x="690" y="130" width="120" height="40" rx="5" fill="#7c3aed" stroke="#5b21b6" stroke-width="1"/>
+  <text x="750" y="147" text-anchor="middle" font-size="10" font-weight="700" fill="white">Deep Learning</text>
+  <text x="750" y="161" text-anchor="middle" font-size="9" fill="#ede9fe">dl_mode</text>
+
+  <!-- Arrows from each mode to orchestrator -->
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <polygon points="0 0, 7 3.5, 0 7" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <line x1="90"  y1="170" x2="90"  y2="210" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="222" y1="170" x2="222" y2="210" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="354" y1="170" x2="354" y2="210" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="486" y1="170" x2="486" y2="210" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="618" y1="170" x2="618" y2="210" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="750" y1="170" x2="750" y2="210" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
+  <!-- Horizontal collector -->
+  <line x1="90" y1="210" x2="750" y2="210" stroke="#64748b" stroke-width="1"/>
+  <line x1="450" y1="210" x2="450" y2="228" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ═══════ Orchestrator Box ═══════ -->
+  <rect x="280" y="230" width="340" height="46" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>
+  <text x="450" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="white">Core Orchestrator — anc.m</text>
+  <text x="450" y="268" text-anchor="middle" font-size="10" fill="#ccfbf1">Config-driven · Logged · Error-handled</text>
+
+  <!-- Arrow from orchestrator down -->
+  <line x1="450" y1="276" x2="450" y2="296" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ═══════ Adaptive Filter Bank ═══════ -->
+  <rect x="40" y="298" width="540" height="100" rx="6" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="40" y="298" width="540" height="26" rx="6" fill="#0369a1" stroke="none"/>
+  <rect x="40" y="312" width="540" height="12" rx="0" fill="#0369a1" stroke="none"/>
+  <text x="310" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="white">Adaptive Filter Bank  (src/filters/)</text>
+
+  <!-- 7 filters -->
+  <!-- Wiener -->
+  <rect x="56" y="332" width="68" height="52" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="90" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">Wiener</text>
+  <text x="90" y="365" text-anchor="middle" font-size="8.5" fill="#475569">Optimal</text>
+  <text x="90" y="377" text-anchor="middle" font-size="8.5" fill="#475569">Baseline</text>
+
+  <!-- LMS -->
+  <rect x="132" y="332" width="68" height="52" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="166" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">LMS</text>
+  <text x="166" y="365" text-anchor="middle" font-size="8.5" fill="#475569">μ=0.05</text>
+  <text x="166" y="377" text-anchor="middle" font-size="8.5" fill="#475569">L=10</text>
+
+  <!-- NLMS -->
+  <rect x="208" y="332" width="68" height="52" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="242" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">NLMS</text>
+  <text x="242" y="365" text-anchor="middle" font-size="8.5" fill="#475569">δ=0.1</text>
+  <text x="242" y="377" text-anchor="middle" font-size="8.5" fill="#475569">Normalised</text>
+
+  <!-- RLS -->
+  <rect x="284" y="332" width="68" height="52" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="318" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">RLS</text>
+  <text x="318" y="365" text-anchor="middle" font-size="8.5" fill="#475569">β=0.997</text>
+  <text x="318" y="377" text-anchor="middle" font-size="8.5" fill="#475569">Fast Conv.</text>
+
+  <!-- FxLMS -->
+  <rect x="360" y="332" width="68" height="52" rx="4" fill="#f0fff4" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="394" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">FxLMS</text>
+  <text x="394" y="365" text-anchor="middle" font-size="8.5" fill="#475569">μ=0.3</text>
+  <text x="394" y="377" text-anchor="middle" font-size="8.5" fill="#475569">Filtered-x</text>
+
+  <!-- FxNLMS -->
+  <rect x="436" y="332" width="68" height="52" rx="4" fill="#f0fff4" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="470" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">FxNLMS</text>
+  <text x="470" y="365" text-anchor="middle" font-size="8.5" fill="#475569">Norm.</text>
+  <text x="470" y="377" text-anchor="middle" font-size="8.5" fill="#475569">Filtered-x</text>
+
+  <!-- FxRLS -->
+  <rect x="512" y="332" width="60" height="52" rx="4" fill="#f0fff4" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="542" y="351" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">FxRLS</text>
+  <text x="542" y="365" text-anchor="middle" font-size="8.5" fill="#065f46">★ Best</text>
+  <text x="542" y="377" text-anchor="middle" font-size="8.5" fill="#065f46">Perf.</text>
+
+  <!-- ═══════ ML & DL Side Boxes ═══════ -->
+  <rect x="610" y="298" width="260" height="100" rx="6" fill="white" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="610" y="298" width="260" height="26" rx="6" fill="#7c3aed"/>
+  <rect x="610" y="312" width="260" height="12" rx="0" fill="#7c3aed"/>
+  <text x="740" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="white">AI Enhancement Modules</text>
+
+  <!-- ML BayesOpt box -->
+  <rect x="620" y="330" width="114" height="58" rx="4" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="677" y="349" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">ML BayesOpt</text>
+  <text x="677" y="362" text-anchor="middle" font-size="8" fill="#475569">bayesopt · EI+</text>
+  <text x="677" y="374" text-anchor="middle" font-size="8" fill="#475569">μ∈[0.001,0.1]</text>
+  <text x="677" y="384" text-anchor="middle" font-size="8" fill="#475569">L∈[16,128]</text>
+
+  <!-- DL STFT box -->
+  <rect x="746" y="330" width="114" height="58" rx="4" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="803" y="349" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">DL Denoiser</text>
+  <text x="803" y="362" text-anchor="middle" font-size="8" fill="#475569">STFT · FC Net</text>
+  <text x="803" y="374" text-anchor="middle" font-size="8" fill="#475569">1024→512→129</text>
+  <text x="803" y="384" text-anchor="middle" font-size="8" fill="#475569">Adam · 3 epochs</text>
+
+  <!-- Connector: orchestrator to AI box -->
+  <line x1="620" y1="253" x2="740" y2="253" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="740" y1="253" x2="740" y2="296" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ═══════ Data & Output Layer ═══════ -->
+  <line x1="310" y1="398" x2="310" y2="424" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="740" y1="398" x2="740" y2="424" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="40" y="426" width="820" height="80" rx="6" fill="white" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="40" y="426" width="820" height="24" rx="6" fill="#334155"/>
+  <rect x="40" y="438" width="820" height="12" rx="0" fill="#334155"/>
+  <text x="450" y="444" text-anchor="middle" font-size="12" font-weight="700" fill="white">Data &amp; Output Layer</text>
+
+  <!-- Data boxes -->
+  <rect x="56" y="458" width="170" height="38" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="141" y="474" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Input Data (data/)</text>
+  <text x="141" y="488" text-anchor="middle" font-size="8.5" fill="#64748b">speech.mat · noise.mat · bpir.mat · rec.mat</text>
+
+  <rect x="240" y="458" width="170" height="38" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="325" y="474" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Plots (plots/)</text>
+  <text x="325" y="488" text-anchor="middle" font-size="8.5" fill="#64748b">Convergence · Performance · Spectrogram</text>
+
+  <rect x="424" y="458" width="170" height="38" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="509" y="474" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Results (results/)</text>
+  <text x="509" y="488" text-anchor="middle" font-size="8.5" fill="#64748b">MSE table (CSV) · SNR metrics</text>
+
+  <rect x="608" y="458" width="240" height="38" rx="4" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="728" y="474" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">AI Audio (data/)</text>
+  <text x="728" y="488" text-anchor="middle" font-size="8.5" fill="#64748b">ai_cleaned_lms.mat · ai_cleaned_dl.mat</text>
+
+  <!-- ═══════ Legend ═══════ -->
+  <rect x="40" y="522" width="820" height="36" rx="5" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="56" y="530" width="14" height="14" rx="2" fill="#0ea5e9"/>
+  <text x="76" y="541" font-size="10" fill="#334155">Classic Adaptive Filters</text>
+  <rect x="236" y="530" width="14" height="14" rx="2" fill="#0d9488"/>
+  <text x="256" y="541" font-size="10" fill="#334155">Filtered-x Variants (secondary path)</text>
+  <rect x="476" y="530" width="14" height="14" rx="2" fill="#7c3aed"/>
+  <text x="496" y="541" font-size="10" fill="#334155">AI/ML Modules (BayesOpt + STFT-DL)</text>
+  <rect x="716" y="530" width="14" height="14" rx="2" fill="#334155"/>
+  <text x="736" y="541" font-size="10" fill="#334155">Data &amp; Storage Layer</text>
+
+  <!-- Footer -->
+  <text x="450" y="578" text-anchor="middle" font-size="9" fill="#94a3b8">Active Noise Cancellation — BTech Final Year Project  |  Section 4.1 System Architecture</text>
+
+</svg>
